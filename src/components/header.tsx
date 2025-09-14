@@ -28,7 +28,7 @@ export default function AppHeader() {
         <SidebarTrigger className="md:hidden" />
         {/* On desktop, the title is in the sidebar, so we can hide it here or show it */}
         <h1 className="hidden text-lg font-semibold md:block">
-          Welcome to Link Hub
+          Welcome back, User!
         </h1>
       </div>
 
