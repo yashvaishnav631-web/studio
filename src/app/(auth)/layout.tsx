@@ -20,8 +20,8 @@ export default function AuthLayout({
             strokeLinejoin="round"
             className="h-7 w-7 text-primary"
           >
-            <path d="M4 4 L12 20 L20 4" />
-            <path d="M16 12 L8 12" />
+            <path d="M4 4l16 16" />
+            <path d="M4 20L20 4" />
           </svg>
           <h1>Link Lexu</h1>
         </div>
