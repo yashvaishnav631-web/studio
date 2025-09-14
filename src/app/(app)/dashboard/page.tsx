@@ -34,7 +34,10 @@ export default function DashboardPage() {
   return (
     <div className="container mx-auto">
       <div className="mb-8 space-y-4">
-        <h1 className="text-3xl font-bold tracking-tight">Product Dashboard</h1>
+        <div className="text-center">
+          <h1 className="text-3xl font-bold tracking-tight">Welcome to our store!</h1>
+          <p className="mt-2 text-muted-foreground">Please choose your products.</p>
+        </div>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
