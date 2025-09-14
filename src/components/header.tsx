@@ -11,17 +11,28 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { SidebarTrigger } from '@/components/ui/sidebar';
-import { LogOut, Settings } from 'lucide-react';
+import { LogOut, Settings, Share2 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useUserStore } from '@/hooks/use-user-store';
+import { useToast } from '@/hooks/use-toast';
 
 export default function AppHeader() {
     const router = useRouter();
     const { name, email, avatarUrl } = useUserStore();
+    const { toast } = useToast();
 
     const handleLogout = () => {
         router.push('/login');
+    };
+
+    const handleShare = () => {
+        const storeUrl = `${window.location.origin}/dashboard`;
+        navigator.clipboard.writeText(storeUrl);
+        toast({
+            title: 'Link Copied!',
+            description: 'Your store link has been copied to your clipboard.',
+        });
     };
 
   return (
@@ -34,6 +45,10 @@ export default function AppHeader() {
       </div>
 
         <div className="flex items-center gap-4">
+            <Button variant="outline" onClick={handleShare}>
+                <Share2 className="mr-2 h-4 w-4" />
+                Share Store
+            </Button>
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-10 w-10 rounded-full">
