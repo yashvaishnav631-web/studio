@@ -10,7 +10,7 @@ import {
   SidebarMenuButton,
   SidebarInset,
 } from '@/components/ui/sidebar';
-import { LayoutGrid, Shield, Settings, BarChart } from 'lucide-react';
+import { LayoutGrid, Users, Settings, BarChart } from 'lucide-react';
 import AppHeader from '@/components/header';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -83,6 +83,18 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <Link href="/admin">
                   <BarChart />
                   <span>Product Reach</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith('/subscribers')}
+                tooltip="Subscribers"
+              >
+                <Link href="/subscribers">
+                  <Users />
+                  <span>Subscribers</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
