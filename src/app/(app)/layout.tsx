@@ -10,15 +10,13 @@ import {
   SidebarMenuButton,
   SidebarInset,
 } from '@/components/ui/sidebar';
-import { LayoutGrid, Shield, User, Settings } from 'lucide-react';
+import { LayoutGrid, Shield, Settings } from 'lucide-react';
 import AppHeader from '@/components/header';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useUserStore } from '@/hooks/use-user-store';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { username } = useUserStore();
 
   return (
     <SidebarProvider>
@@ -85,18 +83,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <Link href="/admin">
                   <Shield />
                   <span>Admin Panel</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-             <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname.startsWith(`/user/${username}`)}
-                tooltip="Public Profile"
-              >
-                <Link href={`/user/${username}`}>
-                  <User />
-                  <span>Public Profile</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

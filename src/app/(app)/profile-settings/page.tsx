@@ -25,7 +25,6 @@ import { useUserStore } from '@/hooks/use-user-store';
 
 const profileSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
-  username: z.string().min(2, 'Username must be at least 2 characters.'),
   bio: z.string().max(160, 'Bio must not exceed 160 characters.').optional(),
   avatarUrl: z.string().optional(),
 });
@@ -33,7 +32,7 @@ const profileSchema = z.object({
 type ProfileFormValues = z.infer<typeof profileSchema>;
 
 export default function ProfileSettingsPage() {
-  const { name, username, bio, avatarUrl, setUser } = useUserStore();
+  const { name, bio, avatarUrl, setUser } = useUserStore();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -42,7 +41,6 @@ export default function ProfileSettingsPage() {
     resolver: zodResolver(profileSchema),
     defaultValues: {
       name: '',
-      username: '',
       bio: '',
       avatarUrl: '',
     },
@@ -51,11 +49,10 @@ export default function ProfileSettingsPage() {
   useEffect(() => {
     form.reset({
       name,
-      username,
       bio,
       avatarUrl
     });
-  }, [name, username, bio, avatarUrl, form])
+  }, [name, bio, avatarUrl, form])
 
   const currentAvatarUrl = form.watch('avatarUrl');
 
@@ -131,22 +128,6 @@ export default function ProfileSettingsPage() {
                     <FormControl>
                       <Input placeholder="Your Name" {...field} />
                     </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-               <FormField
-                control={form.control}
-                name="username"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Username</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Your Username" {...field} />
-                    </FormControl>
-                     <FormDescription>
-                        This will be your public URL: {typeof window !== 'undefined' && window.location.origin}/user/{field.value}
-                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
