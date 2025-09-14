@@ -6,11 +6,13 @@ import { Button } from '@/components/ui/button';
 import { ProductCard } from '@/components/product-card';
 import { products as allProducts, allCategories } from '@/lib/data';
 import type { Product } from '@/lib/types';
-import { Search } from 'lucide-react';
+import { Search, PlusCircle } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export default function DashboardPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const router = useRouter();
 
   const filteredProducts = useMemo(() => {
     let products: Product[] = allProducts;
@@ -72,8 +74,12 @@ export default function DashboardPage() {
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 py-20 text-center">
-            <h3 className="text-lg font-semibold text-muted-foreground">No Products Found</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Try adjusting your search or filters.</p>
+            <h3 className="text-2xl font-bold tracking-tight text-foreground">No Products Yet</h3>
+            <p className="mt-2 max-w-sm text-muted-foreground">It looks like you haven't added any products. Click the button below to get started.</p>
+            <Button className="mt-6" onClick={() => router.push('/admin')}>
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Add Your First Product
+            </Button>
         </div>
       )}
     </div>
