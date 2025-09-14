@@ -33,13 +33,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               strokeLinejoin="round"
               className="h-7 w-7"
             >
-              <path d="M21 10c-2.2 0-4-1.8-4-4s1.8-4 4-4" />
-              <path d="M21 10v10" />
-              <path d="M11 10H3" />
-              <path d="M11 14H3" />
-              <path d="M11 18H3" />
-              <path d="M3 22v-2.5c0-1.4 1.1-2.5 2.5-2.5H8" />
-              <path d="M18 16a2 2 0 1 1-4 0c0-1.1.9-2 2-2" />
+              <path d="M4 4 L12 20 L20 4" />
+              <path d="M16 12 L8 12" />
             </svg>
             <h1 className="text-xl font-semibold">Link Lexu</h1>
           </div>
