@@ -28,7 +28,7 @@ export default function AuthLayout({
             <path d="M3 22v-2.5c0-1.4 1.1-2.5 2.5-2.5H8" />
             <path d="M18 16a2 2 0 1 1-4 0c0-1.1.9-2 2-2" />
           </svg>
-          <h1>Affiliate Bay</h1>
+          <h1>Link Lexu</h1>
         </div>
       {children}
     </main>

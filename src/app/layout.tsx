@@ -3,8 +3,8 @@ import { Toaster } from "@/components/ui/toaster";
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Affiliate Bay',
-  description: 'Your hub for affiliate, dropshipping, and ecommerce products.',
+  title: 'Link Lexu',
+  description: 'Your hub for affiliate links.',
 };
 
 export default function RootLayout({
