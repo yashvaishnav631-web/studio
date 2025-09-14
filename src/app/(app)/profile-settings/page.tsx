@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useRef } from 'react';
-import { useForm, Controller } from 'react-hook-form';
+import { useState, useRef, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Image from 'next/image';
@@ -33,7 +33,7 @@ const profileSchema = z.object({
 type ProfileFormValues = z.infer<typeof profileSchema>;
 
 export default function ProfileSettingsPage() {
-  const { user, setUser } = useUserStore();
+  const { name, username, bio, avatarUrl, setUser } = useUserStore();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -41,12 +41,21 @@ export default function ProfileSettingsPage() {
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileSchema),
     defaultValues: {
-      name: user.name,
-      username: user.username,
-      bio: user.bio,
-      avatarUrl: user.avatarUrl,
+      name: '',
+      username: '',
+      bio: '',
+      avatarUrl: '',
     },
   });
+  
+  useEffect(() => {
+    form.reset({
+      name,
+      username,
+      bio,
+      avatarUrl
+    });
+  }, [name, username, bio, avatarUrl, form])
 
   const currentAvatarUrl = form.watch('avatarUrl');
 
