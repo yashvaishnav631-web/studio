@@ -30,7 +30,7 @@ import {
 import { ProductForm } from '@/components/admin/product-form';
 import { products as initialProducts } from '@/lib/data';
 import type { Product } from '@/lib/types';
-import { PlusCircle, MoreHorizontal, Trash2, Edit, ExternalLink } from 'lucide-react';
+import { PlusCircle, MoreHorizontal, Trash2, Edit, ExternalLink, PackageOpen } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -106,50 +106,64 @@ export default function AdminPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {products.map((product) => (
-              <TableRow key={product.id}>
-                <TableCell>
-                  <Image
-                    src={product.imageUrl}
-                    alt={product.title}
-                    width={50}
-                    height={50}
-                    className="rounded-md object-cover"
-                    data-ai-hint={product.imageHint}
-                  />
-                </TableCell>
-                <TableCell className="font-medium">{product.title}</TableCell>
-                <TableCell className="text-right">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon">
-                        <MoreHorizontal className="h-4 w-4" />
-                        <span className="sr-only">Actions</span>
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem onClick={() => handleEditProduct(product)}>
-                        <Edit className="mr-2 h-4 w-4" />
-                        Edit
-                      </DropdownMenuItem>
-                       <DropdownMenuItem asChild>
-                          <a href={product.link} target="_blank" rel="noopener noreferrer">
-                              <ExternalLink className="mr-2 h-4 w-4" />
-                              View Link
-                          </a>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        className="text-destructive focus:text-destructive"
-                        onClick={() => handleDeleteClick(product)}
-                      >
-                        <Trash2 className="mr-2 h-4 w-4" />
-                        Delete
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
-              </TableRow>
-            ))}
+            {products.length > 0 ? (
+              products.map((product) => (
+                <TableRow key={product.id}>
+                  <TableCell>
+                    <Image
+                      src={product.imageUrl}
+                      alt={product.title}
+                      width={50}
+                      height={50}
+                      className="rounded-md object-cover"
+                      data-ai-hint={product.imageHint}
+                    />
+                  </TableCell>
+                  <TableCell className="font-medium">{product.title}</TableCell>
+                  <TableCell className="text-right">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon">
+                          <MoreHorizontal className="h-4 w-4" />
+                          <span className="sr-only">Actions</span>
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => handleEditProduct(product)}>
+                          <Edit className="mr-2 h-4 w-4" />
+                          Edit
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                            <a href={product.link} target="_blank" rel="noopener noreferrer">
+                                <ExternalLink className="mr-2 h-4 w-4" />
+                                View Link
+                            </a>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className="text-destructive focus:text-destructive"
+                          onClick={() => handleDeleteClick(product)}
+                        >
+                          <Trash2 className="mr-2 h-4 w-4" />
+                          Delete
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : (
+                <TableRow>
+                    <TableCell colSpan={3} className="h-48 text-center">
+                        <div className="flex flex-col items-center gap-4">
+                            <PackageOpen className="h-12 w-12 text-muted-foreground" />
+                            <div className="space-y-1">
+                                <h3 className="text-xl font-semibold">No products found</h3>
+                                <p className="text-muted-foreground">Click the "Add Product" button to get started.</p>
+                            </div>
+                        </div>
+                    </TableCell>
+                </TableRow>
+            )}
           </TableBody>
         </Table>
       </div>
