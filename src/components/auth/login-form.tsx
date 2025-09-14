@@ -26,6 +26,8 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
+import { useSubscriberStore } from '@/hooks/use-subscriber-store';
+import { useUserStore } from '@/hooks/use-user-store';
 
 const formSchema = z.object({
   email: z.string().email({
@@ -40,6 +42,8 @@ export function LoginForm() {
   const router = useRouter();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const { addEmail } = useSubscriberStore();
+  const { setUser } = useUserStore();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -51,9 +55,11 @@ export function LoginForm() {
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
-    console.log(values);
-    // Simulate API call
+    // In a real app, you'd fetch the user's full data here.
+    // For now, we'll just log them in and update the store.
     setTimeout(() => {
+      addEmail(values.email);
+      setUser({ email: values.email }); // Update the current user's email
       toast({
         title: 'Login Successful',
         description: "Welcome back! You're being redirected.",

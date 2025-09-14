@@ -26,6 +26,8 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
+import { useSubscriberStore } from '@/hooks/use-subscriber-store';
+import { useUserStore } from '@/hooks/use-user-store';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -43,6 +45,8 @@ export function SignUpForm() {
   const router = useRouter();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const { addEmail } = useSubscriberStore();
+  const { setUser } = useUserStore();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -55,9 +59,9 @@ export function SignUpForm() {
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
-    console.log(values);
-    // Simulate API call
     setTimeout(() => {
+      addEmail(values.email);
+      setUser({ name: values.name, email: values.email });
       toast({
         title: 'Account Created',
         description: "You're being redirected to the dashboard.",
