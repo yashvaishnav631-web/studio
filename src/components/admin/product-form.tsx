@@ -96,6 +96,7 @@ export function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
       ...values,
       id: product?.id || `prod_${Date.now()}`,
       imageHint: product?.imageHint || values.title.toLowerCase().split(' ').slice(0,2).join(' '),
+      reach: product?.reach || 0,
     };
     onSubmit(finalData);
   };

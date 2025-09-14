@@ -1,19 +1,20 @@
 'use client';
 
 import { ProductCard } from '@/components/product-card';
-import { products } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PackageOpen } from 'lucide-react';
 import { useUserStore } from '@/hooks/use-user-store';
+import { useProductStore } from '@/hooks/use-product-store';
 
 export default function UserProfilePage({ params }: { params: { username: string } }) {
   const { username } = params;
   const { name, avatarUrl, bio } = useUserStore();
+  const { products: userProducts, incrementReach } = useProductStore();
   
-  // In a real app, you would fetch user data and their products based on the username
-  // For this demo, we use Zustand state and local product data
-  const userProducts: Product[] = products;
+  const handleProductView = (productId: string) => {
+    incrementReach(productId);
+  };
 
   return (
     <div className="space-y-8">
@@ -33,7 +34,7 @@ export default function UserProfilePage({ params }: { params: { username: string
         {userProducts.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {userProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} onView={handleProductView}/>
             ))}
           </div>
         ) : (

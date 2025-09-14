@@ -28,9 +28,8 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { ProductForm } from '@/components/admin/product-form';
-import { products as initialProducts } from '@/lib/data';
 import type { Product } from '@/lib/types';
-import { PlusCircle, MoreHorizontal, Trash2, Edit, ExternalLink, PackageOpen } from 'lucide-react';
+import { PlusCircle, MoreHorizontal, Trash2, Edit, ExternalLink, PackageOpen, Eye } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,9 +37,10 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
+import { useProductStore } from '@/hooks/use-product-store';
 
 export default function AdminPage() {
-  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const { products, addProduct, updateProduct, deleteProduct } = useProductStore();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isAlertOpen, setIsAlertOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -64,7 +64,7 @@ export default function AdminPage() {
   
   const handleDeleteConfirm = () => {
     if (productToDelete) {
-      setProducts(products.filter((p) => p.id !== productToDelete.id));
+      deleteProduct(productToDelete.id);
       toast({ title: 'Success', description: `Product "${productToDelete.title}" deleted.` });
       setProductToDelete(null);
     }
@@ -74,13 +74,11 @@ export default function AdminPage() {
   const handleFormSubmit = (productData: Product) => {
     if (selectedProduct) {
       // Edit
-      setProducts(
-        products.map((p) => (p.id === productData.id ? productData : p))
-      );
+      updateProduct(productData);
       toast({ title: 'Success', description: `Product "${productData.title}" updated.` });
     } else {
       // Add
-      setProducts([productData, ...products]);
+      addProduct(productData);
       toast({ title: 'Success', description: `Product "${productData.title}" added.` });
     }
     setIsDialogOpen(false);
@@ -102,7 +100,8 @@ export default function AdminPage() {
             <TableRow>
               <TableHead className="w-[80px]">Image</TableHead>
               <TableHead>Title</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead className="w-[100px] text-center">Reach</TableHead>
+              <TableHead className="w-[100px] text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -120,6 +119,12 @@ export default function AdminPage() {
                     />
                   </TableCell>
                   <TableCell className="font-medium">{product.title}</TableCell>
+                  <TableCell className="text-center">
+                    <div className="flex items-center justify-center gap-1 text-muted-foreground">
+                      <Eye className="h-4 w-4" />
+                      <span>{product.reach || 0}</span>
+                    </div>
+                  </TableCell>
                   <TableCell className="text-right">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -153,7 +158,7 @@ export default function AdminPage() {
               ))
             ) : (
                 <TableRow>
-                    <TableCell colSpan={3} className="h-48 text-center">
+                    <TableCell colSpan={4} className="h-48 text-center">
                         <div className="flex flex-col items-center gap-4">
                             <PackageOpen className="h-12 w-12 text-muted-foreground" />
                             <div className="space-y-1">

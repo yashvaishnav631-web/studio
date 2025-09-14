@@ -4,27 +4,32 @@ import { useState, useMemo } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ProductCard } from '@/components/product-card';
-import { products as allProducts } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import { Search, PlusCircle, PackageOpen } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { useProductStore } from '@/hooks/use-product-store';
 
 export default function DashboardPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const router = useRouter();
+  const { products, incrementReach } = useProductStore();
 
   const filteredProducts = useMemo(() => {
-    let products: Product[] = allProducts;
+    let productList: Product[] = products;
 
     if (searchTerm) {
-      products = products.filter((product) =>
+      productList = productList.filter((product) =>
         product.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         product.description.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
-    return products;
-  }, [searchTerm]);
+    return productList;
+  }, [searchTerm, products]);
+  
+  const handleProductView = (productId: string) => {
+    incrementReach(productId);
+  };
 
   return (
     <div className="container mx-auto">
@@ -45,7 +50,7 @@ export default function DashboardPage() {
       {filteredProducts.length > 0 ? (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} onView={handleProductView} />
           ))}
         </div>
       ) : (
