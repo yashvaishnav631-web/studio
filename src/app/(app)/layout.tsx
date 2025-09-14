@@ -10,7 +10,7 @@ import {
   SidebarMenuButton,
   SidebarInset,
 } from '@/components/ui/sidebar';
-import { LayoutGrid, Shield, Settings } from 'lucide-react';
+import { LayoutGrid, Shield, Settings, BarChart } from 'lucide-react';
 import AppHeader from '@/components/header';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -49,7 +49,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 strokeWidth="16"
               />
               <path
-                d="M60.1,195.9a48.1,48.1,0,0,1,0-67.8l28.2-28.3a48,48,0,0,1,67.9,0"
+                d="M60.1,195.9a48.1,48.1,0,0,1,0-67.8l-28.2,28.3a48,48,0,0,1,67.9,0"
                 fill="none"
                 stroke="currentColor"
                 strokeLinecap="round"
@@ -78,11 +78,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <SidebarMenuButton
                 asChild
                 isActive={pathname.startsWith('/admin')}
-                tooltip="Admin Panel"
+                tooltip="Product Reach"
               >
                 <Link href="/admin">
-                  <Shield />
-                  <span>Admin Panel</span>
+                  <BarChart />
+                  <span>Product Reach</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
