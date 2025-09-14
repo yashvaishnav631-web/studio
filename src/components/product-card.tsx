@@ -10,7 +10,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { ArrowUpRight } from 'lucide-react';
 
 interface ProductCardProps {
@@ -33,11 +32,6 @@ export function ProductCard({ product }: ProductCardProps) {
       </CardHeader>
       <CardContent className="flex-1 p-4">
         <CardTitle className="mb-2 text-lg font-semibold">{product.title}</CardTitle>
-        <div className="mb-3 flex flex-wrap gap-2">
-            {product.categories.map(category => (
-                <Badge key={category} variant="secondary">{category}</Badge>
-            ))}
-        </div>
         <CardDescription className="text-sm text-muted-foreground line-clamp-3">
           {product.description}
         </CardDescription>

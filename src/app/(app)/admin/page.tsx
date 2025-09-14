@@ -31,7 +31,6 @@ import { ProductForm } from '@/components/admin/product-form';
 import { products as initialProducts } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import { PlusCircle, MoreHorizontal, Trash2, Edit, ExternalLink } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -103,7 +102,6 @@ export default function AdminPage() {
             <TableRow>
               <TableHead className="w-[80px]">Image</TableHead>
               <TableHead>Title</TableHead>
-              <TableHead>Categories</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -121,11 +119,6 @@ export default function AdminPage() {
                   />
                 </TableCell>
                 <TableCell className="font-medium">{product.title}</TableCell>
-                <TableCell>
-                    <div className="flex flex-wrap gap-1">
-                        {product.categories.map(cat => <Badge key={cat} variant="secondary">{cat}</Badge>)}
-                    </div>
-                </TableCell>
                 <TableCell className="text-right">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>

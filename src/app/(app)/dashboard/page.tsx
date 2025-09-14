@@ -4,24 +4,17 @@ import { useState, useMemo } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ProductCard } from '@/components/product-card';
-import { products as allProducts, allCategories } from '@/lib/data';
+import { products as allProducts } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import { Search, PlusCircle } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export default function DashboardPage() {
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const router = useRouter();
 
   const filteredProducts = useMemo(() => {
     let products: Product[] = allProducts;
-
-    if (selectedCategory) {
-      products = products.filter((product) =>
-        product.categories.includes(selectedCategory)
-      );
-    }
 
     if (searchTerm) {
       products = products.filter((product) =>
@@ -31,7 +24,7 @@ export default function DashboardPage() {
     }
 
     return products;
-  }, [searchTerm, selectedCategory]);
+  }, [searchTerm]);
 
   return (
     <div className="container mx-auto">
@@ -46,23 +39,6 @@ export default function DashboardPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant={!selectedCategory ? 'default' : 'outline'}
-            onClick={() => setSelectedCategory(null)}
-          >
-            All
-          </Button>
-          {allCategories.map((category) => (
-            <Button
-              key={category}
-              variant={selectedCategory === category ? 'default' : 'outline'}
-              onClick={() => setSelectedCategory(category)}
-            >
-              {category}
-            </Button>
-          ))}
         </div>
       </div>
 

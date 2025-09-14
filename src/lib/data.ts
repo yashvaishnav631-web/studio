@@ -8,7 +8,6 @@ export const products: Product[] = [
     imageUrl: 'https://picsum.photos/seed/1/600/400',
     imageHint: 'office chair',
     link: 'https://example.com/product/ergo-chair',
-    categories: ['Office', 'Furniture'],
   },
   {
     id: 'prod_2',
@@ -17,7 +16,6 @@ export const products: Product[] = [
     imageUrl: 'https://picsum.photos/seed/2/600/400',
     imageHint: 'mechanical keyboard',
     link: 'https://example.com/product/gamer-keyboard',
-    categories: ['Electronics', 'Gaming'],
   },
   {
     id: 'prod_3',
@@ -26,7 +24,6 @@ export const products: Product[] = [
     imageUrl: 'https://picsum.photos/seed/3/600/400',
     imageHint: 'computer monitor',
     link: 'https://example.com/product/4k-monitor',
-    categories: ['Electronics', 'Office'],
   },
   {
     id: 'prod_4',
@@ -35,7 +32,6 @@ export const products: Product[] = [
     imageUrl: 'https://picsum.photos/seed/4/600/400',
     imageHint: 'wireless mouse',
     link: 'https://example.com/product/wireless-mouse',
-    categories: ['Electronics', 'Accessories'],
   },
   {
     id: 'prod_5',
@@ -44,7 +40,6 @@ export const products: Product[] = [
     imageUrl: 'https://picsum.photos/seed/5/600/400',
     imageHint: 'laptop backpack',
     link: 'https://example.com/product/backpack',
-    categories: ['Accessories', 'Travel'],
   },
   {
     id: 'prod_6',
@@ -53,7 +48,6 @@ export const products: Product[] = [
     imageUrl: 'https://picsum.photos/seed/6/600/400',
     imageHint: 'headphones',
     link: 'https://example.com/product/headphones',
-    categories: ['Electronics', 'Audio'],
   },
     {
     id: 'prod_7',
@@ -62,7 +56,6 @@ export const products: Product[] = [
     imageUrl: 'https://picsum.photos/seed/7/600/400',
     imageHint: 'smart watch',
     link: 'https://example.com/product/smart-watch',
-    categories: ['Electronics', 'Wearables'],
   },
   {
     id: 'prod_8',
@@ -71,8 +64,5 @@ export const products: Product[] = [
     imageUrl: 'https://picsum.photos/seed/8/600/400',
     imageHint: 'power bank',
     link: 'https://example.com/product/power-bank',
-    categories: ['Electronics', 'Accessories'],
   },
 ];
-
-export const allCategories = [...new Set(products.flatMap(p => p.categories))];

@@ -5,5 +5,4 @@ export interface Product {
   imageUrl: string;
   imageHint: string;
   link: string;
-  categories: string[];
 }
