@@ -20,18 +20,20 @@ import {
   generateDescriptionAction,
   suggestCategoriesAction,
 } from '@/lib/actions';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Sparkles, Lightbulb } from 'lucide-react';
+import { Loader2, Sparkles, Lightbulb, X, Upload, GalleryHorizontal } from 'lucide-react';
 import { Badge } from '../ui/badge';
-import { X } from 'lucide-react';
+import Image from 'next/image';
+import { GalleryDialog } from './gallery-dialog';
+import { optimizeProductImage } from '@/ai/flows/optimize-product-images';
 
 const formSchema = z.object({
   title: z.string().min(3, 'Title is required'),
   keywords: z.string().optional(),
   description: z.string().min(10, 'Description is required'),
   link: z.string().url('Must be a valid URL'),
-  imageUrl: z.string().url('Must be a valid URL'),
+  imageUrl: z.string().min(1, 'Image is required'),
   categories: z.array(z.string()).min(1, 'At least one category is required'),
 });
 
@@ -47,7 +49,10 @@ export function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
   const { toast } = useToast();
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSuggesting, setIsSuggesting] = useState(false);
+  const [isOptimizing, setIsOptimizing] = useState(false);
   const [newCategory, setNewCategory] = useState('');
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(formSchema),
@@ -64,6 +69,7 @@ export function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
   const currentTitle = useWatch({ control: form.control, name: 'title' });
   const currentKeywords = useWatch({ control: form.control, name: 'keywords' });
   const currentDescription = useWatch({ control: form.control, name: 'description' });
+  const currentImageUrl = useWatch({ control: form.control, name: 'imageUrl' });
 
   const handleGenerateDescription = async () => {
     if (!currentTitle) {
@@ -143,144 +149,238 @@ export function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
     onSubmit(finalData);
   };
 
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const dataUrl = reader.result as string;
+        form.setValue('imageUrl', dataUrl);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleImageSelect = (imageUrl: string, imageHint: string) => {
+    form.setValue('imageUrl', imageUrl);
+    form.setValue('title', form.getValues('title') || imageHint.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
+    setIsGalleryOpen(false);
+  };
+
+  const handleOptimizeImage = async () => {
+    if (!currentImageUrl) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Please select an image first.',
+      });
+      return;
+    }
+    setIsOptimizing(true);
+    try {
+      const result = await optimizeProductImage({ photoDataUri: currentImageUrl });
+      if (result.optimizedPhotoDataUri) {
+        form.setValue('imageUrl', result.optimizedPhotoDataUri);
+        toast({ title: 'Success', description: 'Image optimized!' });
+      } else {
+        throw new Error('Optimization returned no image.');
+      }
+    } catch (error) {
+       toast({
+        variant: 'destructive',
+        title: 'Optimization Failed',
+        description: 'Could not optimize the image.',
+      });
+      console.error(error);
+    }
+    setIsOptimizing(false);
+  };
+
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name="title"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Product Title</FormLabel>
+                  <FormControl>
+                    <Input placeholder="e.g., Ergonomic Office Chair" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="keywords"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Keywords</FormLabel>
+                  <FormControl>
+                    <Input placeholder="e.g., comfort, support, mesh" {...field} />
+                  </FormControl>
+                  <FormDescription>Used for AI generation.</FormDescription>
+                </FormItem>
+              )}
+            />
+          </div>
           <FormField
             control={form.control}
-            name="title"
+            name="description"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Product Title</FormLabel>
+                <div className="flex items-center justify-between">
+                  <FormLabel>Description</FormLabel>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={handleGenerateDescription}
+                    disabled={isGenerating}
+                  >
+                    {isGenerating ? (
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    ) : (
+                      <Sparkles className="mr-2 h-4 w-4" />
+                    )}
+                    Generate
+                  </Button>
+                </div>
                 <FormControl>
-                  <Input placeholder="e.g., Ergonomic Office Chair" {...field} />
+                  <Textarea rows={5} placeholder="Product description..." {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
-          <FormField
-            control={form.control}
-            name="keywords"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Keywords</FormLabel>
-                <FormControl>
-                  <Input placeholder="e.g., comfort, support, mesh" {...field} />
-                </FormControl>
-                <FormDescription>Used for AI generation.</FormDescription>
-              </FormItem>
-            )}
-          />
-        </div>
-        <FormField
-          control={form.control}
-          name="description"
-          render={({ field }) => (
-            <FormItem>
-              <div className="flex items-center justify-between">
-                <FormLabel>Description</FormLabel>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={handleGenerateDescription}
-                  disabled={isGenerating}
-                >
-                  {isGenerating ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  ) : (
-                    <Sparkles className="mr-2 h-4 w-4" />
-                  )}
-                  Generate
-                </Button>
-              </div>
-              <FormControl>
-                <Textarea rows={5} placeholder="Product description..." {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="categories"
-          render={() => (
-            <FormItem>
-              <div className="flex items-center justify-between">
-                <FormLabel>Categories</FormLabel>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={handleSuggestCategories}
-                  disabled={isSuggesting}
-                >
-                  {isSuggesting ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  ) : (
-                    <Lightbulb className="mr-2 h-4 w-4" />
-                  )}
-                  Suggest
-                </Button>
-              </div>
-              <div className="flex items-center gap-2">
-                <Input
-                    placeholder="Add a category"
-                    value={newCategory}
-                    onChange={(e) => setNewCategory(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCategory(); } }}
-                />
-                <Button type="button" onClick={addCategory}>Add</Button>
-              </div>
-              <div className="flex flex-wrap gap-2 pt-2">
-                {form.getValues('categories').map(cat => (
-                  <Badge key={cat} variant="secondary">
-                    {cat}
-                    <button type="button" onClick={() => removeCategory(cat)} className="ml-2 rounded-full p-0.5 hover:bg-destructive/20">
-                      <X className="h-3 w-3" />
-                    </button>
-                  </Badge>
-                ))}
-              </div>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-            control={form.control}
-            name="link"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Product Link</FormLabel>
-                <FormControl>
-                  <Input type="url" placeholder="https://example.com/product" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        <FormField
+           <FormField
             control={form.control}
             name="imageUrl"
-            render={({ field }) => (
+            render={() => (
               <FormItem>
-                <FormLabel>Image URL</FormLabel>
-                <FormControl>
-                  <Input type="url" placeholder="https://example.com/image.jpg" {...field} />
-                </FormControl>
+                <FormLabel>Product Image</FormLabel>
+                 <div className="flex items-center gap-2">
+                    <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
+                      <Upload className="mr-2 h-4 w-4" />
+                      Upload File
+                    </Button>
+                     <Button type="button" variant="outline" onClick={() => setIsGalleryOpen(true)}>
+                      <GalleryHorizontal className="mr-2 h-4 w-4" />
+                      Choose from Gallery
+                    </Button>
+                     <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleOptimizeImage}
+                        disabled={isOptimizing || !currentImageUrl}
+                      >
+                        {isOptimizing ? (
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        ) : (
+                          <Sparkles className="mr-2 h-4 w-4" />
+                        )}
+                        Optimize
+                      </Button>
+                    <Input 
+                      type="file" 
+                      ref={fileInputRef} 
+                      onChange={handleFileChange}
+                      className="hidden"
+                      accept="image/*"
+                    />
+                </div>
+                {currentImageUrl && (
+                  <div className="relative mt-4 w-full max-w-sm rounded-md border p-2">
+                     <Image
+                      src={currentImageUrl}
+                      alt="Product preview"
+                      width={400}
+                      height={300}
+                      className="rounded-md object-contain"
+                    />
+                  </div>
+                )}
                 <FormMessage />
               </FormItem>
             )}
           />
-        <div className="flex justify-end gap-2 pt-4">
-          <Button type="button" variant="outline" onClick={onCancel}>
-            Cancel
-          </Button>
-          <Button type="submit">Save Product</Button>
-        </div>
-      </form>
-    </Form>
+          <FormField
+            control={form.control}
+            name="categories"
+            render={() => (
+              <FormItem>
+                <div className="flex items-center justify-between">
+                  <FormLabel>Categories</FormLabel>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={handleSuggestCategories}
+                    disabled={isSuggesting}
+                  >
+                    {isSuggesting ? (
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    ) : (
+                      <Lightbulb className="mr-2 h-4 w-4" />
+                    )}
+                    Suggest
+                  </Button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Input
+                      placeholder="Add a category"
+                      value={newCategory}
+                      onChange={(e) => setNewCategory(e.target.value)}
+                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCategory(); } }}
+                  />
+                  <Button type="button" onClick={addCategory}>Add</Button>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {form.getValues('categories').map(cat => (
+                    <Badge key={cat} variant="secondary">
+                      {cat}
+                      <button type="button" onClick={() => removeCategory(cat)} className="ml-2 rounded-full p-0.5 hover:bg-destructive/20">
+                        <X className="h-3 w-3" />
+                      </button>
+                    </Badge>
+                  ))}
+                </div>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+              control={form.control}
+              name="link"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Product Link</FormLabel>
+                  <FormControl>
+                    <Input type="url" placeholder="https://example.com/product" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+         
+          <div className="flex justify-end gap-2 pt-4">
+            <Button type="button" variant="outline" onClick={onCancel}>
+              Cancel
+            </Button>
+            <Button type="submit">Save Product</Button>
+          </div>
+        </form>
+      </Form>
+      <GalleryDialog 
+        isOpen={isGalleryOpen} 
+        onOpenChange={setIsGalleryOpen} 
+        onImageSelect={handleImageSelect} 
+      />
+    </>
   );
 }
