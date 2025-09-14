@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "prod_1",
+      "description": "A modern, ergonomic office chair.",
+      "imageUrl": "https://picsum.photos/seed/1/600/400",
+      "imageHint": "office chair"
+    },
+    {
+      "id": "prod_2",
+      "description": "A sleek, mechanical keyboard with RGB lighting.",
+      "imageUrl": "https://picsum.photos/seed/2/600/400",
+      "imageHint": "mechanical keyboard"
+    },
+    {
+      "id": "prod_3",
+      "description": "A high-resolution 4K monitor for professionals.",
+      "imageUrl": "https://picsum.photos/seed/3/600/400",
+      "imageHint": "computer monitor"
+    },
+    {
+      "id": "prod_4",
+      "description": "A wireless mouse with long battery life.",
+      "imageUrl": "https://picsum.photos/seed/4/600/400",
+      "imageHint": "wireless mouse"
+    },
+    {
+      "id": "prod_5",
+      "description": "A stylish and durable laptop backpack.",
+      "imageUrl": "https://picsum.photos/seed/5/600/400",
+      "imageHint": "laptop backpack"
+    },
+    {
+      "id": "prod_6",
+      "description": "Noise-cancelling over-ear headphones.",
+      "imageUrl": "https://picsum.photos/seed/6/600/400",
+      "imageHint": "headphones"
+    },
+    {
+      "id": "prod_7",
+      "description": "A smart watch with fitness tracking features.",
+      "imageUrl": "https://picsum.photos/seed/7/600/400",
+      "imageHint": "smart watch"
+    },
+    {
+      "id": "prod_8",
+      "description": "A portable power bank for charging devices on the go.",
+      "imageUrl": "https://picsum.photos/seed/8/600/400",
+      "imageHint": "power bank"
+    }
+  ]
 }
