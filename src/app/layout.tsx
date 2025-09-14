@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Link Hub',
+  title: 'Affiliate Bay',
   description: 'Your hub for affiliate, dropshipping, and ecommerce products.',
 };
 
