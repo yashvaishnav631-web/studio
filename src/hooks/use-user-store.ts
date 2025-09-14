@@ -5,6 +5,7 @@ import { persist } from 'zustand/middleware';
 
 interface UserState {
   name: string;
+  username: string;
   email: string;
   bio: string;
   avatarUrl: string;
@@ -18,6 +19,7 @@ const useUserStore = create<UserStore>()(
   persist(
     (set) => ({
       name: 'User',
+      username: 'user',
       email: 'user@example.com',
       bio: 'Curator of fine products and digital goods. Welcome to my hub!',
       avatarUrl: 'https://picsum.photos/seed/avatar/100/100',

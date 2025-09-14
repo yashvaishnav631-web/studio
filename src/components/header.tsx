@@ -20,14 +20,14 @@ import { useUserStore } from '@/hooks/use-user-store';
 export default function AppHeader() {
     const router = useRouter();
     const { toast } = useToast();
-    const { name, email, avatarUrl } = useUserStore();
+    const { name, email, avatarUrl, username } = useUserStore();
 
     const handleLogout = () => {
         router.push('/login');
     };
 
     const handleCopyLink = () => {
-        const profileUrl = `${window.location.origin}/user/user`;
+        const profileUrl = `${window.location.origin}/user/${username}`;
         navigator.clipboard.writeText(profileUrl);
         toast({
             title: 'Link Copied!',

@@ -25,6 +25,7 @@ import { useUserStore } from '@/hooks/use-user-store';
 
 const profileSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
+  username: z.string().min(2, 'Username must be at least 2 characters.'),
   bio: z.string().max(160, 'Bio must not exceed 160 characters.').optional(),
   avatarUrl: z.string().optional(),
 });
@@ -41,6 +42,7 @@ export default function ProfileSettingsPage() {
     resolver: zodResolver(profileSchema),
     defaultValues: {
       name: user.name,
+      username: user.username,
       bio: user.bio,
       avatarUrl: user.avatarUrl,
     },
@@ -120,6 +122,22 @@ export default function ProfileSettingsPage() {
                     <FormControl>
                       <Input placeholder="Your Name" {...field} />
                     </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
+                control={form.control}
+                name="username"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Username</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Your Username" {...field} />
+                    </FormControl>
+                     <FormDescription>
+                        This will be your public URL: {typeof window !== 'undefined' && window.location.origin}/user/{field.value}
+                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
