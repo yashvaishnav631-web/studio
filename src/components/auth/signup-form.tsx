@@ -10,7 +10,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -74,9 +73,9 @@ export function SignUpForm() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle className="text-2xl">Sign Up</CardTitle>
+        <CardTitle className="text-2xl">Join Link Lexu Today</CardTitle>
         <CardDescription>
-          Create an account to start managing your products.
+          Unlock your potential. Sign up to create your personalized storefront and start sharing your favorite products with the world.
         </CardDescription>
       </CardHeader>
       <Form {...form}>
